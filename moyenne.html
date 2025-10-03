@@ -1,0 +1,133 @@
+<<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BIENVENUE JE SUIS LOSSA</title>
+</head>
+<body>
+  <h2>JE M'APELLE LOSSA CE SITE AIDER A CALCULER LA MOYENNE </h2>
+  
+  <form id="moyenneForm">
+    <label for="note1">Note 1:</label>
+    <input type="number" id="note1" required><br>
+
+    <label for="note2">Note 2:</label>
+    <input type="number" id="note2" required><br>
+
+    <label for="note3">Note 3:</label>
+    <input type="number" id="note3" required><br>
+
+    <button type="submit">Calculer</button>
+  </form>
+
+  <p id="resultat"></p>
+
+  <script>
+    document.getElementById('moyenneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const n1 = parseFloat(document.getElementById('note1').value);
+      const n2 = parseFloat(document.getElementById('note2').value);
+      const n3 = parseFloat(document.getElementById('note3').value);
+
+      const moyenne = ((n1 + n2 + n3) / 3).toFixed(2);
+
+      document.getElementById('resultat').textContent = 'La moyenne est : ' + moyenne;
+    });
+  </script>
+</body>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Calcul de moyenne</title>
+  <style>
+    body {
+      background: linear-gradient(120deg, #89f7fe 0%, #66a6ff 100%);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      min-width: 320px;
+    }
+    h2 {
+      text-align: center;
+      color: #2d3e50;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #2d3e50;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #b0bec5;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #66a6ff;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #89f7fe;
+      color: #2d3e50;
+    }
+    #resultat {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1.2em;
+      color: #00796b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+  <img src="8b9a4a50a8b10854f44ffbf98e4228e1.jpg" alt="Logo" style="display:block;margin:auto;width:80px;height:80px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.12);margin-bottom:16px;">
+    <h2>Calculer la moyenne de 3 notes</h2>
+    <form id="moyenneForm">
+      <label for="note1">Note 1 :</label>
+      <input type="number" id="note1" required min="0" max="20">
+      <label for="note2">Note 2 :</label>
+      <input type="number" id="note2" required min="0" max="20">
+      <label for="note3">Note 3 :</label>
+      <input type="number" id="note3" required min="0" max="20">
+      <button type="submit">Calculer</button>
+    </form>
+    <p id="resultat"></p>
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Décor" style="display:block;margin:24px auto 0;width:100%;max-width:220px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.10);">
+  </div>
+  <script>
+    document.getElementById('moyenneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const n1 = parseFloat(document.getElementById('note1').value);
+      const n2 = parseFloat(document.getElementById('note2').value);
+      const n3 = parseFloat(document.getElementById('note3').value);
+      if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+        document.getElementById('resultat').textContent = 'Veuillez entrer les trois notes.';
+        return;
+      }
+      const moyenne = ((n1 + n2 + n3) / 3).toFixed(2);
+      document.getElementById('resultat').textContent = 'La moyenne est : ' + moyenne;
+    });
+  </script>
+</body>
+</html>
